@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Valutazione esperienza</title>
+
+  <style>
+    :root{
+      --bg:#000;
+      --card:#0b0b0b;
+      --border:rgba(255,255,255,.12);
+      --text:#ffffff;
+      --muted:rgba(255,255,255,.65);
+      --muted2:rgba(255,255,255,.45);
+    }
+
+    *{
+      box-sizing:border-box;
+      -webkit-tap-highlight-color:transparent;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+    }
+
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+
+    .container{
+      width:100%;
+      max-width:480px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:26px 22px 28px;
+    }
+
+    h1{
+      margin:0 0 12px;
+      font-size:26px;
+      line-height:1.2;
+      letter-spacing:-.02em;
+      text-transform:uppercase;
+    }
+
+    p{
+      margin:0 0 22px;
+      font-size:15px;
+      color:var(--muted);
+      line-height:1.5;
+    }
+
+    .stars{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      padding:14px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      background:#000;
+    }
+
+    .star-btn{
+      width:54px;
+      height:54px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:#000;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      transition:.12s ease;
+    }
+
+    .star{
+      font-size:30px;
+      color:rgba(255,255,255,.25);
+      transition:.12s ease;
+    }
+
+    .star-btn.active .star{
+      color:#fff;
+      transform:scale(1.08);
+    }
+
+    .status{
+      margin-top:16px;
+      text-align:center;
+      font-size:13px;
+      color:var(--muted);
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      min-height:18px;
+    }
+
+    .footer{
+      margin-top:22px;
+      text-align:center;
+      font-size:11px;
+      color:var(--muted2);
+      letter-spacing:.18em;
+      text-transform:uppercase;
+    }
+
+    @media (max-width:380px){
+      .star-btn{ width:50px; height:50px; }
+      .star{ font-size:28px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="card">
+
+      <h1>Come valuti la tua esperienza?</h1>
+      <p>Seleziona una valutazione da 1 a 5.</p>
+
+      <div class="stars">
+        <button class="star-btn" data-rating="1"><span class="star">★</span></button>
+        <button class="star-btn" data-rating="2"><span class="star">★</span></button>
+        <button class="star-btn" data-rating="3"><span class="star">★</span></button>
+        <button class="star-btn" data-rating="4"><span class="star">★</span></button>
+        <button class="star-btn" data-rating="5"><span class="star">★</span></button>
+      </div>
+
+      <div class="status" id="status">
+        In attesa di selezione
+      </div>
+
+      <div class="footer">
+        Powered by CIANIGROUP
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // LINK DI TEST (poi li sostituisci)
+    const links = {
+      1: "https://example.com/1",
+      2: "https://example.com/2",
+      3: "https://example.com/3",
+      4: "https://example.com/4",
+      5: "https://example.com/5"
+    };
+
+    const labels = {
+      1: "Segnalazione",
+      2: "Segnalazione",
+      3: "Segnalazione",
+      4: "Recensione",
+      5: "Recensione"
+    };
+
+    const buttons = document.querySelectorAll(".star-btn");
+    const status = document.getElementById("status");
+
+    function selectRating(rating){
+      buttons.forEach(btn => {
+        btn.classList.toggle(
+          "active",
+          Number(btn.dataset.rating) <= rating
+        );
+      });
+
+      status.textContent = labels[rating];
+
+      setTimeout(() => {
+        window.location.href = links[rating];
+      }, 250);
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectRating(Number(btn.dataset.rating));
+      });
+    });
+  </script>
+</body>
+</html>
